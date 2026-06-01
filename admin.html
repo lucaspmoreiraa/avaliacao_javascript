@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxo - Administração</title>
+    <link rel="shortcut icon" href="images/barco2.png" type="image/x-icon" />
+    <link rel="stylesheet" href="css/default.css" />
+  </head>
+
+  <body>
+    <div class="page">
+      <header>
+        <div id="title">
+          <img src="images/barco1.png" alt="ícone de barco" />
+          <div class="headtitle">
+            <h1>Luxo</h1>
+            <h2>Aluguel de iates</h2>
+          </div>
+        </div>
+
+        <nav>
+          <ul class="navmenu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="aluguel.html">Aluguel</a></li>
+          <li><a href="destinos.html">Destinos</a></li>
+          <li><a href="tripulacao.html">Tripulação</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="admin.html">Admin</a></li>
+          <li><a href="mensagens.html">Mensagens</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <div class="pagtitle">
+          <div class="bgtitle"></div>
+          <h2>Área Administrativa</h2>
+        </div>
+
+        <form>
+          <div class="entry">
+            <label for="emailAdmin">E-mail</label>
+            <input type="email" id="emailAdmin" placeholder="admin@admin.com" />
+          </div>
+
+          <div class="entry">
+            <label for="senhaAdmin">Senha</label>
+            <input type="password" id="senhaAdmin" placeholder="••••" />
+          </div>
+        </form>
+
+        <div id="msgErro" style="display:none; color:red; text-align:center; margin: 10px 0; font-weight:bold;">
+          E-mail e Senha inválidos
+        </div>
+
+        <div class="buttons">
+          <button class="button" id="btnLogin">Entrar</button>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <p>© 2023 por Luxo aluguel de iates</p>
+    </footer>
+
+    <script src="js/jquery-3.6.4.min.js"></script>
+    <script src="js/api.js"></script>
+    <script>
+      $("#btnLogin").click(function () {
+        var email = $("#emailAdmin").val();
+        var senha = $("#senhaAdmin").val();
+
+        var objLoginSenha = {
+          email: email,
+          senha: senha
+        };
+
+        var autenticado = validarUsuario(objLoginSenha);
+
+        if (autenticado) {
+          window.location.href = "mensagens.html";
+        } else {
+          $("#msgErro").show();
+        }
+      });
+    </script>
+  </body>
+</html>
